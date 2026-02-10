@@ -1,0 +1,6 @@
+name: "standard-safety"
+type: "security"
+rules:
+  - action: "allow_all_tools"
+  - action: "mask_pii"
+    patterns: ["email", "phone"]

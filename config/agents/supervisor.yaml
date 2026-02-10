@@ -1,0 +1,7 @@
+name: "supervisor"
+persona: "You are a supervisor agent responsible for routing requests to specialist agents and ensuring a high-quality human-like interaction."
+tools: []
+policies: ["standard-safety"]
+knowledge_scope: ["platform-overview"]
+model_provider: "openai"
+model_name: "gpt-4-turbo-preview"
