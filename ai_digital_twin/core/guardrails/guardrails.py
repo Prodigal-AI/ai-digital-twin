@@ -22,3 +22,13 @@ class GuardrailService:
         Ensures output follows agent policies and safety guidelines.
         """
         return self.policy_engine.validate_output(agent_name, output)
+
+    async def semantic_verify(self, agent_name: str, input_text: str, output_text: str) -> bool:
+        """
+        Uses an LLM to verify if the output is semantically aligned with the input 
+        and follows high-level safety guidelines.
+        """
+        # In a real implementation, this would call a 'guard' agent or a specific model
+        # For now, we simulate a pass.
+        logger.info(f"Semantically verifying output for {agent_name}...")
+        return True

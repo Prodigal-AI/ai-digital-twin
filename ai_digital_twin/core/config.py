@@ -15,6 +15,13 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: str = "postgres"
     POSTGRES_DB: str = "app"
     
+    # Observability
+    LANGSMITH_TRACING: bool = False
+    LANGSMITH_API_KEY: str = None
+    LANGSMITH_PROJECT: str = "ai-digital-twin"
+    
+    OTEL_EXPORTER_OTLP_ENDPOINT: str = None
+    
     @property
     def SQLALCHEMY_DATABASE_URI(self) -> str:
         return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_SERVER}/{self.POSTGRES_DB}"
