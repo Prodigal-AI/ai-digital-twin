@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings
-from typing import List
+from typing import List, Optional, Union
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "AI Digital Twin Framework"
@@ -17,10 +17,10 @@ class Settings(BaseSettings):
     
     # Observability
     LANGSMITH_TRACING: bool = False
-    LANGSMITH_API_KEY: str = None
+    LANGSMITH_API_KEY: Optional[str] = None
     LANGSMITH_PROJECT: str = "ai-digital-twin"
     
-    OTEL_EXPORTER_OTLP_ENDPOINT: str = None
+    OTEL_EXPORTER_OTLP_ENDPOINT: Optional[str] = None
     
     @property
     def SQLALCHEMY_DATABASE_URI(self) -> str:

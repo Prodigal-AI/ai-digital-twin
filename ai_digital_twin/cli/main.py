@@ -50,6 +50,35 @@ def create_agent(name: str):
     console.print(f"[green]✔[/green] Agent '{name}' config created at {file_path}")
 
 @app.command()
+def ingest(source: str):
+    """
+    Ingest a file or URL into the twin's knowledge base.
+    """
+    import asyncio
+    from ai_digital_twin.services.ingestion import IngestionEngine
+    # Note: Mocking knowledge service for CLI demo
+    engine = IngestionEngine(None) 
+    
+    if source.startswith("http"):
+        asyncio.run(engine.ingest_url(source))
+    else:
+        asyncio.run(engine.ingest_file(source))
+    
+    console.print(f"[green]✔[/green] Successfully ingested: {source}")
+
+@app.command()
+def deploy(target: str = "docker-compose"):
+    """
+    Generate deployment configurations (docker-compose, k8s).
+    """
+    from ai_digital_twin.core.deploy.scaffolder import generate_deployment_config
+    
+    filename = "docker-compose.yaml" if target == "docker-compose" else "deployment.yaml"
+    path = generate_deployment_config(target, filename)
+    
+    console.print(f"[green]✔[/green] Generated {target} config at [bold]{path}[/bold]")
+
+@app.command()
 def verify():
     """
     Run the framework integration tests.
